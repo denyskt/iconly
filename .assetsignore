@@ -1,0 +1,5 @@
+# Not part of the site: kept out of what Cloudflare uploads.
+.git
+.assetsignore
+worker.js
+wrangler.jsonc

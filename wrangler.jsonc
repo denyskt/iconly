@@ -1,0 +1,24 @@
+// Cloudflare Workers Builds deploys this repository: every push to main goes live at
+// https://denyskotenko.com/iconly/. The same files are still published by GitHub Pages at
+// https://denyskt.github.io/iconly/, where released versions of the app link.
+{
+  "name": "iconly-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Assets are matched by the whole URL path, and this site answers under /iconly/ while its files sit
+    // at the repository root (GitHub Pages needs them there). worker.js takes the prefix off, so every
+    // request goes through it first.
+    "run_worker_first": true,
+    // Serve page.html at exactly /page.html, with no redirect to /page: a redirect made by the asset
+    // layer would not know about the /iconly prefix and would land on the domain's own site.
+    "html_handling": "none"
+  },
+  // The domain's root is another worker (denyskotenko-pages); the more specific route wins.
+  "routes": [{ "pattern": "denyskotenko.com/iconly*", "zone_name": "denyskotenko.com" }],
+  // No second copy on workers.dev and no branch previews: both are duplicates for search engines.
+  "workers_dev": false,
+  "preview_urls": false
+}
